@@ -161,12 +161,12 @@ void setup() {
 char ctrl_filter(char inchar) {
   char outchar = inchar;
   if (ctrl_down == true) {
-    if ((inchar > 63) && (inchar<96)) {
-      outchar = char(inchar-64);
-    } else if ((inchar > 63) && (inchar<96)) {
-      outchar = char(inchar-96);
+    if ((int(inchar) > 63) && (int(inchar)<96)) {
+      outchar = char(int(inchar)-64);
+    } else if ((int(inchar) > 95) && (int(inchar)<127)) {
+      outchar = char(int(inchar-96));
     } else {
-      outchar = "";
+      outchar = inchar;
     }
   }
   return outchar;
