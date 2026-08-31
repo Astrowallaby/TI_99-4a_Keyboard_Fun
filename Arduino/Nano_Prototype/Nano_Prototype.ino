@@ -164,7 +164,7 @@ char ctrl_filter(char inchar) {
     if ((int(inchar) > 63) && (int(inchar)<96)) {
       outchar = char(int(inchar)-64);
     } else if ((int(inchar) > 95) && (int(inchar)<127)) {
-      outchar = char(int(inchar-96));
+      outchar = char(int(inchar)-96);
     } else {
       outchar = inchar;
     }
