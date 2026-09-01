@@ -11,6 +11,9 @@ The 99/4A has a pretty minimal keyboard by today's standards:
 
 It's a simple matrix with no diodes to prevent crosstalk, so there are limits on how many keys can be held down at once without it producing phantom keystrokes, so don't expect high performance N-key rollover out of it unless you want to do some serious hacking.
 
-My initial upload to this repo is an extremely brain-dead Arduino sketch for reading this keyboard and outputting ASCII keypresses over serial. The encoding is pretty complete; the Alpha Lock key switches the SHIFT functionality only on the letter keys; when FCTN is held down the output will be only the characters silkscreened to the front of the keys (which awkwardly includes characters like single/double quotes and the question mark), and CTRL simply subtracts 64 or 96 from ASCII codes between 64 and 127 to convert the keypress into a control key value.
+So far this repo just has a couple test Arduino sketches.
 
-This sketch should be straightforward to convert to a parallel ASCII-encoded keyboard for an Apple I/II replica, TV Typewriter, or other similar machine, but a plain Arduino (like the Nano I used for this prototype) will need a separate output latch, or you'll need to use an MCU with more pins natively, preferably one that gives you 7 contiguous bits (plus a strobe).
+* Nano_Prototype: first working model. It generates strings of all currently held down keys (within the limits as can be distinguished), so it might be a good start if the goal is to generate scancodes. (IE, for a PS/2 or USB interface.)
+* jameco_behavior: This sketch is based on a read of the manual for an old Jameco parallel-encoded keyboard that used an AY-5-3276 encoder. This does simple 2-key rollover, IE, when a key is held down it blocks scanning any other keys until released. (With the exception of the modifiers, IE, alphalock, shift, ctrl, fctn.) This should be authentic behavior for most parallel ASCII-encoded keyboards from the 1970's.
+
+Both sketches have simple key repeat-after-delay. I am working on repairing an old machine to test a parallel encoded board on, will update the repo with hardware designs/schematics when/if I get there.
