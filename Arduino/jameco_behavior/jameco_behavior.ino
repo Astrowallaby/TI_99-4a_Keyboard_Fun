@@ -285,19 +285,19 @@ char keyboard_scan() {
 
   //We will check if the last key we registered is still down and the modifier
   //states are the same before we do the general scan
-  if ((lastkey_code != -1) &&
-    (alpha_last == alpha_lock) &&
-    (shift_last == shift_down) &&
-    (ctrl_last == ctrl_down) &&
-    (fctl_last == fctn_down)) {
-      if (scan_specific_key(lastkey_matrix[0],lastkey_matrix[1])) {
-        return lastkey_code;
-      }
-  } else {
-    lastkey_matrix[0] = 9; lastkey_matrix[1] = 9;
-    lastkey_code=-1;
-    delayMicroseconds(10);
-  }
+  bool lastpressed=scan_specific_key(lastkey_matrix[0],lastkey_matrix[1]);
+
+  if (lastpressed) {
+    if (lastkey_matrix[0]<7) {
+      if ((lastkey_code !=1)) {
+        if ((alpha_last == alpha_lock) && (shift_last == shift_down) && (ctrl_last == ctrl_down) && (fctl_last == fctn_down)) {
+             return lastkey_code; } 
+        else {
+             return lastkey_code=-1; }
+      }}}
+
+  lastkey_matrix[0] = 9; lastkey_matrix[1] = 9;
+  lastkey_code=-1;
   // it looks like there's been a change, so let's rescan
   char kbd_state;
   for (int row=0; row<sizeof(row_pins); row++) {
